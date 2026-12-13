@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+       fakta     0.9550    0.9540    0.9545      1000
+       hoaks     0.9539    0.9548    0.9543       996
+
+    accuracy                         0.9544      1996
+   macro avg     0.9544    0.9544    0.9544      1996
+weighted avg     0.9544    0.9544    0.9544      1996

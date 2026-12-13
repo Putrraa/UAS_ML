@@ -1,0 +1,10 @@
+{
+  "model": "Linear SVM",
+  "accuracy": 0.9544,
+  "precision_hoaks": 0.9539,
+  "recall_hoaks": 0.9548,
+  "f1_hoaks": 0.9543,
+  "f1_macro": 0.9544,
+  "n_train": 7981,
+  "n_test": 1996
+}

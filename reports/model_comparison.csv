@@ -1,0 +1,4 @@
+model,accuracy,precision_hoaks,recall_hoaks,f1_hoaks,f1_macro
+Naive Bayes,0.9474,0.9617,0.9317,0.9465,0.9474
+Logistic Regression,0.9534,0.9538,0.9528,0.9533,0.9534
+Linear SVM,0.9544,0.9539,0.9548,0.9543,0.9544
