@@ -1,11 +1,15 @@
 """Aplikasi web Flask: deteksi berita hoaks berbahasa Indonesia."""
+import collections
 import math
+import os
 import re
+import time
 from pathlib import Path
 
 import joblib
 from flask import Flask, jsonify, render_template, request
 
+from gemini_client import GeminiError, classify, configured
 from preprocess import preprocess
 
 app = Flask(__name__)
@@ -70,12 +74,55 @@ def analyze(text):
     }
 
 
+_gemini_calls = collections.deque()
+
+
+def ask_gemini(text):
+    """Pendapat pembanding dari Gemini (prompt 3: pemeriksa fakta + alasan). Dibatasi 10 panggilan/menit agar kuota aman."""
+    now = time.time()
+    while _gemini_calls and now - _gemini_calls[0] > 60:
+        _gemini_calls.popleft()
+    if len(_gemini_calls) >= 10:
+        return {
+            "error":
+            "Terlalu banyak permintaan ke Gemini. Coba lagi sebentar lagi."
+        }
+    _gemini_calls.append(now)
+    try:
+        label, out = classify(text[:1500], 3)
+    except GeminiError as e:
+        app.logger.warning("Gemini gagal: %s", e)
+        return {"error": "Gemini tidak dapat dihubungi saat ini."}
+    reason = re.sub(r"(?is)\s*VONIS\s*:.*$", "", out).strip()
+    verdict = {
+        "hoax": "Terindikasi hoaks",
+        "fakta": "Cenderung berita fakta"
+    }.get(label, "Tidak dapat ditentukan")
+    return {
+        "cls": {
+            "hoax": "hoax",
+            "fakta": "fact"
+        }.get(label, "unk"),
+        "verdict": verdict,
+        "reason": reason,
+        "model": os.environ.get("GEMINI_MODEL", "")
+    }
+
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     text = request.form.get("text",
                             "").strip() if request.method == "POST" else ""
     result = analyze(text) if text else None
-    return render_template("index.html", text=text, result=result)
+    use_gemini = bool(request.form.get("use_gemini")) and configured()
+    gem = ask_gemini(text) if (use_gemini and result
+                               and "error" not in result) else None
+    return render_template("index.html",
+                           text=text,
+                           result=result,
+                           gem=gem,
+                           gemini_enabled=configured(),
+                           use_gemini=use_gemini)
 
 
 @app.post("/api/predict")

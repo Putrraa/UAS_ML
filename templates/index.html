@@ -32,6 +32,10 @@ h3{margin:2rem 0 .4rem;font-size:1.05rem}
 .key .h,.key .f{padding:0 .4rem;--s:1}
 .note{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 .err{margin-top:1.5rem;color:var(--hoax)}
+.verdict.unk{--c:var(--muted)}
+.opt{display:block;margin-top:.9rem;color:var(--muted);font-size:.95rem}
+.opt small{display:block;margin-left:1.6rem}
+.reason{margin:.6rem 0 0;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -42,6 +46,10 @@ h3{margin:2rem 0 .4rem;font-size:1.05rem}
   <form method="post">
     <label for="text" hidden>Teks berita</label>
     <textarea id="text" name="text" placeholder="Tempel teks berita di sini" required>{{ text }}</textarea>
+    {% if gemini_enabled %}
+    <label class="opt"><input type="checkbox" name="use_gemini" value="1" {{ 'checked' if use_gemini }}> Bandingkan dengan Gemini
+      <small>Teks dikirim ke layanan Google Gemini API.</small></label>
+    {% endif %}
     <button type="submit">Periksa teks</button>
   </form>
 
@@ -57,6 +65,19 @@ h3{margin:2rem 0 .4rem;font-size:1.05rem}
     <h3>Kata yang memengaruhi penilaian</h3>
     <div class="text">{% for g in result.segments %}{% if g.s > 0 %}<span class="h" style="--s:{{ g.s }}">{{ g.t }}</span>{% elif g.s < 0 %}<span class="f" style="--s:{{ g.s|abs }}">{{ g.t }}</span>{% else %}{{ g.t }}{% endif %}{% endfor %}</div>
     <p class="key"><span class="h">condong hoaks</span> <span class="f">condong fakta</span> Makin pekat, makin kuat pengaruhnya.</p>
+  {% endif %}
+
+  {% if gem %}
+    <h3>Pembanding: Gemini</h3>
+    {% if gem.error %}
+      <p class="err" role="alert">{{ gem.error }}</p>
+    {% else %}
+      <section class="verdict {{ gem.cls }}">
+        <h2>{{ gem.verdict }}</h2>
+        <p>Model: {{ gem.model }}</p>
+        {% if gem.reason %}<p class="reason">{{ gem.reason }}</p>{% endif %}
+      </section>
+    {% endif %}
   {% endif %}
 
   <p class="note">Hasil ini perkiraan statistik dari pola kata, bukan keputusan akhir. Selalu cocokkan dengan sumber resmi, misalnya turnbackhoax.id atau situs media tepercaya, sebelum membagikan.</p>

@@ -1,0 +1,5 @@
+metode,n,accuracy,precision_hoaks,recall_hoaks,f1_hoaks,f1_macro,tak_terbaca
+SVM (model sendiri),6,1.0,1.0,1.0,1.0,1.0,
+Gemini - Prompt 1 - zero-shot,6,0.8333,1.0,0.6667,0.8,0.8286,0.0
+Gemini - Prompt 2 - few-shot,6,0.8333,1.0,0.6667,0.8,0.8286,0.0
+Gemini - Prompt 3 - peran pemeriksa fakta + alasan,6,0.8333,0.75,1.0,0.8571,0.8286,1.0

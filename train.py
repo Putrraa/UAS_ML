@@ -244,6 +244,10 @@ def main():
                               pred,
                               target_names=["fakta", "hoaks"],
                               digits=4))
+    test = data.loc[X_te.index,
+                    ["text", "clean", "y"]].copy()  # dipakai gemini_eval.py
+    test["svm_pred"] = pred
+    test.to_csv("reports/test_set.csv", index=False)
 
     w = explain_weights(model)
     terms = np.array(vec.get_feature_names_out())

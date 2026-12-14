@@ -67,3 +67,30 @@ def preprocess(text) -> str:
             continue
         out.append(tok)
     return " ".join(out)
+
+
+# ---- Pembantu untuk pembanding LLM (Gemini) ----
+_LEAK_RE = re.compile(
+    r"\b(?:" +
+    "|".join(sorted(map(re.escape, LEAK_WORDS), key=len, reverse=True)) +
+    r")\b", re.I)
+
+
+def sanitize_for_llm(text) -> str:
+    """Teks tetap terbaca manusia, tetapi tanpa tag [HOAKS], URL, nama sumber, dan kata pembocor label
+    (perlakuan yang sama dengan yang dialami model SVM)."""
+    t = BRACKET.sub(" ", URL.sub(" ", HTML.sub(" ", str(text))))
+    return re.sub(r"\s+", " ", _LEAK_RE.sub(" ", t)).strip()
+
+
+def raw_prefix(text, k) -> str:
+    """Awalan teks asli yang setara dengan k kata pertama hasil preprocessing (agar LLM melihat isi yang sama dengan SVM)."""
+    words = sanitize_for_llm(text).split()
+    lo, hi = 1, max(len(words), 1)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if len(preprocess(" ".join(words[:mid])).split()) >= k:
+            hi = mid
+        else:
+            lo = mid + 1
+    return " ".join(words[:lo])

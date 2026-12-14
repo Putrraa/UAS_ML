@@ -1,0 +1,35 @@
+idx,pid,label,output
+1038,1,fakta,FAKTA
+1483,1,fakta,FAKTA
+1493,1,fakta,FAKTA
+1318,1,fakta,FAKTA
+805,1,fakta,FAKTA
+1353,1,fakta,FAKTA
+1237,1,fakta,FAKTA
+1023,1,fakta,FAKTA
+1716,1,fakta,FAKTA
+269,1,fakta,FAKTA
+1628,1,fakta,FAKTA
+153,1,fakta,FAKTA
+1251,1,hoax,HOAKS
+1947,1,fakta,FAKTA
+1876,1,fakta,FAKTA
+1786,1,fakta,FAKTA
+574,1,fakta,FAKTA
+1757,1,fakta,FAKTA
+1536,1,fakta,FAKTA
+1658,1,hoax,HOAKS
+1936,1,fakta,"Berdasarkan penelusuran dari pemeriksa fakta seperti TurnBackHoax.id (MAFINDO), klaim yang menyatakan bahwa Wakil Presiden Ma'ruf Amin mengajak orang untuk ""nonton paha"" diklasifikasikan sebagai **HOAKS** (kategori konten yang menyesatkan atau *misleading content*).  **Penjelasan:** Pernyataan asli Wakil Presiden Ma'ruf Amin disampaikan dalam rangka peringatan 100 tahun kedatangan warga Korea di Indonesia pada September 2020. Dalam pidatonya, ia mengapresiasi maraknya budaya K-Pop dan drama Kore"
+198,1,hoax,HOAKS
+1038,2,fakta,"Berdasarkan pemberitaan dari berbagai media nasional Indonesia, seperti *Detikcom*, *CNN Indonesia*, dan *Kompas*, teks tersebut merujuk pada **FAKTA** terkait adanya peristiwa pemberitaan, di mana kelompok relawan pendukung Ganjar Pranowo memang menyuarakan slogan atau *tagline* ""Ganjar The Next Jokowi"" menjelang Pemilu 2024.  Dalam konteks jurnalistik dan verifikasi informasi: * **Fakta Peristiwa**: Kalimat tersebut merupakan fakta dalam arti benar-benar menjadi judul atau isi laporan berita m"
+1483,2,fakta,"Berdasarkan pemberitaan sejumlah media nasional seperti *CNN Indonesia* dan *Detikcom* pada awal tahun 2023, judul tersebut merujuk pada pernyataan nyata yang disampaikan oleh politisi Partai Persatuan Pembangunan (PPP), Achmad Baidowi (Awiek). Dalam konteks tersebut, ia menyampaikan pandangan internal partainya bahwa Presiden Joko Widodo merupakan salah satu figur eksternal yang diajak berkomunikasi dan dimintai pertimbangan terkait penentuan calon presiden oleh Koalisi Indonesia Bersatu (KIB)."
+1493,2,fakta,"Berdasarkan pemberitaan media massa nasional, seperti CNN Indonesia dan Kompas pada Januari 2023, teks tersebut merupakan **FAKTA**. Mantan politikus Partai Solidaritas Indonesia (PSI), Rian Ernest, secara resmi bergabung dengan Partai Golkar dan dipersiapkan sebagai calon anggota legislatif (caleg) untuk DPRD DKI Jakarta."
+1658,2,hoax,HOAKS
+1936,2,fakta,"Berdasarkan penelusuran fakta yang dilakukan oleh berbagai pemeriksa fakta independen, termasuk Masyarakat Anti Fitnah Indonesia (Mafindo / TurnBackHoax) serta media nasional seperti Kompas.com dan Medcom.id, informasi atau klaim dalam teks tersebut dikategorikan sebagai **HOAKS** (kategori konten yang dimanipulasi atau disesatkan).  **Penjelasan:** Klaim yang menarasikan bahwa Wakil Presiden Ma’ruf Amin ""mengajak orang menonton paha"" merupakan pelintiran dari pernyataan resminya. Pidato asli di"
+198,2,hoax,HOAKS
+1038,3,,"Berdasarkan pemberitaan berbagai media nasional seperti *Detikcom* dan *Kompas*, sejumlah kelompok relawan pendukung Ganjar Pranowo menjelang Pemilihan Presiden 2024 memang pernah menyuarakan narasi serta menggunakan slogan yang mengasosiasikan Ganjar sebagai penerus Presiden Joko Widodo, termasuk sebutan bernuansa ""The Next Jokowi"".   Dalam dinamika politik saat itu, beberapa kelompok relawan mengusung narasi keberlanjutan program kerja pemerintahan Joko Widodo sebagai daya tarik kampanye figur"
+1483,3,fakta,"Berdasarkan pemberitaan sejumlah media nasional pada April 2023, Ketua Majelis Pertimbangan Partai Persatuan Pembangunan (PPP), M. Romahurmuziy, memang pernah menyatakan bahwa Presiden Joko Widodo merupakan satu-satunya pihak eksternal yang dilibatkan dalam pembahasan penentuan calon presiden oleh PPP. Pernyataan tersebut merupakan fakta peristiwa dari kutipan langsung kader partai yang bersangkutan menjelang pengumuman dukungan capres 2024.  VONIS: FAKTA"
+1493,3,fakta,"Berdasarkan laporan berbagai media nasional seperti *CNN Indonesia* dan *Detikcom* pada akhir Januari 2023, mantan politisi Partai Solidaritas Indonesia (PSI), Rian Ernest, secara resmi bergabung dengan Partai Golkar. Dalam pengumuman yang disampaikan oleh pengurus DPD Partai Golkar DKI Jakarta pada saat itu, Rian Ernest memang dipersiapkan dan didorong untuk maju sebagai calon anggota legislatif (caleg) DPRD DKI Jakarta pada Pemilu 2024.   Informasi pada cuplikan teks tersebut sesuai dengan fak"
+1658,3,hoax,"Klaim bahwa Bendungan Katulampa jebol pada 27 November 2018 adalah informasi palsu bernada kepanikan yang telah dibantah resmi oleh BPBD DKI Jakarta. Faktanya, tinggi muka air di Bendungan Katulampa pada saat itu dipastikan berada dalam batas normal dan aman.  VONIS: HOAKS"
+1936,3,hoax,"Klaim bahwa Wakil Presiden Ma’ruf Amin mengajak masyarakat menonton paha merupakan pelintiran konteks dan disinformasi, karena pidato aslinya sebenarnya membahas bagaimana popularitas K-Pop dan drama Korea dapat menginspirasi anak muda untuk mempromosikan budaya Indonesia ke dunia. Tidak ada satupun pernyataan dalam pidato tersebut yang memuat ajakan vulgar sebagaimana dituduhkan.  VONIS: HOAKS"
+198,3,hoax,"Meskipun benar Yan Bastian (Direktur Indomaret) meninggal dalam kecelakaan di Tol Cipularang KM 91 pada Oktober 2021, klaim bahwa seluruh keluarganya (8 orang) tewas adalah keliru karena tujuh penumpang lainnya selamat.   VONIS: HOAKS"
